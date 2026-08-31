@@ -6,13 +6,38 @@ const PromptBuilder = {
    */
   categorizePersona(headline = "", targetRole = "") {
     const combined = (headline + " " + targetRole).toLowerCase();
-    if (combined.includes("recruiter") || combined.includes("talent") || combined.includes("hr") || combined.includes("human resource") || combined.includes("hiring")) {
+    if (
+      combined.includes("recruit") || // catches recruiter, recruiting
+      combined.includes("talent") ||
+      combined.includes("hr") ||
+      combined.includes("human resource") ||
+      combined.includes("hiring") ||
+      combined.includes("people partner") ||
+      combined.includes("sourcer") ||
+      combined.includes("cpo") ||
+      combined.includes("people officer")
+    ) {
       return "RECRUITER";
     }
-    if (combined.includes("ceo") || combined.includes("founder") || combined.includes("president") || combined.includes("managing director") || combined.includes("owner")) {
+    if (
+      combined.includes("ceo") ||
+      combined.includes("founder") ||
+      combined.includes("president") ||
+      combined.includes("managing director") ||
+      combined.includes("owner") ||
+      combined.includes("co-founder")
+    ) {
       return "EXECUTIVE_CEO";
     }
-    if (combined.includes("cto") || combined.includes("vp") || combined.includes("head of engineering") || combined.includes("tech lead") || combined.includes("architect")) {
+    if (
+      combined.includes("cto") ||
+      combined.includes("vp") ||
+      combined.includes("head of engineering") ||
+      combined.includes("tech lead") ||
+      combined.includes("architect") ||
+      combined.includes("director of engineering") ||
+      combined.includes("vp of technology")
+    ) {
       return "TECH_LEADER";
     }
     return "GENERAL_DIRECTOR";

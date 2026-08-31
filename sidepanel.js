@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const tabButtons = document.querySelectorAll(".tab-btn");
   const tabPanes = document.querySelectorAll(".tab-pane");
   const openOptionsBtn = document.getElementById("open-options-btn");
+  const quickModelSelect = document.getElementById("quick-model-select");
   const extractBtn = document.getElementById("extract-active-tab-btn");
   const toggleManualBtn = document.getElementById("toggle-manual-input");
   const manualForm = document.getElementById("manual-input-form");
@@ -100,6 +101,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     profLinkedinUrl.value = currentUserProfile.linkedinUrl || "";
     profPortfolioUrl.value = currentUserProfile.portfolioUrl || "";
 
+    // Sync quick model selector
+    if (currentSettings.model && quickModelSelect) {
+      quickModelSelect.value = currentSettings.model;
+    }
+
     // Set default persona if configured
     if (currentSettings.defaultTone) {
       setPersona(currentSettings.defaultTone === "recruiter" ? "recruiter" : "executive");
@@ -109,6 +115,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   await loadInitialData();
+
+  // Model switch change listener
+  if (quickModelSelect) {
+    quickModelSelect.addEventListener("change", async () => {
+      currentSettings.model = quickModelSelect.value;
+      await StorageService.saveSettings(currentSettings);
+      showToast(`Model switched to ${quickModelSelect.options[quickModelSelect.selectedIndex].text}`);
+    });
+  }
 
   // 2. Tab Navigation
   tabButtons.forEach(btn => {
@@ -127,17 +142,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   function setPersona(persona) {
     currentPersona = persona;
     personaCards.forEach(card => {
-      if (card.getAttribute("data-persona") === persona) {
-        card.classList.add("active");
-      } else {
-        card.classList.remove("active");
-      }
+      const isSelected = card.getAttribute("data-persona") === persona;
+      card.classList.toggle("active", isSelected);
+      card.setAttribute("aria-checked", isSelected ? "true" : "false");
     });
   }
 
   personaCards.forEach(card => {
     card.addEventListener("click", () => {
       setPersona(card.getAttribute("data-persona"));
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        setPersona(card.getAttribute("data-persona"));
+      }
     });
   });
 
@@ -155,6 +174,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const isHidden = manualForm.style.display === "none";
     manualForm.style.display = isHidden ? "block" : "none";
     toggleManualBtn.textContent = isHidden ? "Hide Form" : "Edit Details";
+    toggleManualBtn.setAttribute("aria-expanded", isHidden ? "true" : "false");
   });
 
   // Sync manual inputs to target preview
@@ -207,6 +227,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         showToast("⚠️ Open a LinkedIn profile or company page first!");
         manualForm.style.display = "block";
         toggleManualBtn.textContent = "Hide Form";
+        toggleManualBtn.setAttribute("aria-expanded", "true");
         return;
       }
 
@@ -243,7 +264,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     } finally {
       extractBtn.disabled = false;
       extractBtn.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -281,7 +302,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (!currentSettings.geminiApiKey) {
       showToast("⚠️ Please enter your Gemini API Key in Settings!");
-      // Switch to options or prompt user
       setTimeout(() => {
         if (chrome.runtime.openOptionsPage) chrome.runtime.openOptionsPage();
       }, 1000);
@@ -307,9 +327,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         tone: currentPersona
       });
 
+      const selectedModel = quickModelSelect ? quickModelSelect.value : (currentSettings.model || "gemini-2.0-flash");
+
       const response = await GeminiService.generateOutreach({
         apiKey: currentSettings.geminiApiKey,
-        model: currentSettings.model || "gemini-1.5-flash",
+        model: selectedModel,
         prompt: prompt
       });
 

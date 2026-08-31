@@ -1,6 +1,7 @@
 /* style.css - Premium Modern Design for ReachOut AI */
 
 :root {
+  color-scheme: dark;
   --bg-primary: #0f172a;
   --bg-secondary: #1e293b;
   --bg-card: rgba(30, 41, 59, 0.85);
@@ -27,6 +28,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
   --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.35);
+  accent-color: var(--primary-color);
 }
 
 * {
@@ -44,6 +46,19 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Accessibility utility for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 /* Scrollbar */
@@ -64,7 +79,7 @@ body {
 
 /* Header */
 .app-header {
-  padding: 14px 18px;
+  padding: 12px 16px;
   background: rgba(15, 23, 42, 0.95);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
@@ -97,6 +112,7 @@ body {
 .brand-title {
   font-size: 15px;
   font-weight: 700;
+  text-wrap: balance;
   background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -106,6 +122,27 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* Model Select Dropdown in Header */
+.model-select-pill {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #c7d2fe;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.model-select-pill:hover,
+.model-select-pill:focus {
+  border-color: var(--primary-color);
+  background: rgba(49, 46, 129, 0.5);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
 }
 
 /* Navigation Tabs */
@@ -190,6 +227,7 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
+  text-wrap: balance;
 }
 
 /* Extraction Top Banner */
@@ -217,7 +255,7 @@ body {
   justify-content: center;
   gap: 8px;
   box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .extract-btn-main:hover {
@@ -277,9 +315,15 @@ textarea:focus {
   box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
 }
 
+input:user-invalid,
+textarea:user-invalid {
+  border-color: var(--danger-color);
+}
+
 textarea {
   resize: vertical;
   min-height: 70px;
+  text-wrap: pretty;
 }
 
 /* Badges & Tags */
@@ -325,11 +369,13 @@ textarea {
   font-size: 14px;
   font-weight: 700;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
 .profile-headline {
   font-size: 12px;
   color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
 .profile-meta {
@@ -381,6 +427,7 @@ textarea {
 .persona-desc {
   font-size: 10px;
   color: var(--text-muted);
+  text-wrap: pretty;
 }
 
 /* Output Cards */
@@ -523,6 +570,7 @@ textarea {
 .analysis-value {
   font-size: 12px;
   color: #cbd5e1;
+  text-wrap: pretty;
 }
 
 /* Loading Animation */
