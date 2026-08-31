@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReachOut AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="brand-container">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">ReachOut AI</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="open-options-btn" class="btn-icon" title="Settings & API Key">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="tab-pitch">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      Pitch
+    </button>
+    <button class="tab-btn" data-tab="tab-intel">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+      </svg>
+      Intelligence
+    </button>
+    <button class="tab-btn" data-tab="tab-profile">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      My Profile
+    </button>
+    <button class="tab-btn" data-tab="tab-history">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 14 14"></polyline>
+      </svg>
+      History
+    </button>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+
+    <!-- TAB 1: PITCH GENERATOR -->
+    <section id="tab-pitch" class="tab-pane active">
+      
+      <!-- 1-Click Extraction Hero Card -->
+      <div class="extract-hero">
+        <button id="extract-active-tab-btn" class="extract-btn-main">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Extract from Active LinkedIn Tab
+        </button>
+      </div>
+
+      <!-- Target Information Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+            Target Contact & Company
+          </span>
+          <button id="toggle-manual-input" class="btn btn-secondary btn-sm">Edit Details</button>
+        </div>
+
+        <div id="target-preview-box" class="profile-pill">
+          <div class="profile-name" id="preview-name">No Profile Extracted</div>
+          <div class="profile-headline" id="preview-headline">Open a LinkedIn profile page and click extract or enter details below.</div>
+          <div class="profile-meta">
+            <span id="preview-company">🏢 Company: -</span>
+            <span id="preview-location">📍 -</span>
+          </div>
+        </div>
+
+        <!-- Collapsible Manual Input Form -->
+        <div id="manual-input-form" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-color);">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="target-name">Target Full Name</label>
+              <input type="text" id="target-name" placeholder="e.g. Sarah Connor">
+            </div>
+            <div class="form-group">
+              <label for="target-company">Company Name</label>
+              <input type="text" id="target-company" placeholder="e.g. Stripe">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="target-headline">Headline / Role</label>
+            <input type="text" id="target-headline" placeholder="e.g. VP of Engineering | Founder | Tech Recruiter">
+          </div>
+          <div class="form-group">
+            <label for="target-about">Target Summary / Company Context</label>
+            <textarea id="target-about" rows="2" placeholder="Paste about section or info on what their company builds..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target Persona Selection -->
+      <div class="card">
+        <label>Target Audience Focus</label>
+        <div class="persona-grid">
+          <div class="persona-card active" data-persona="executive">
+            <div class="persona-title">👑 CEO / Director / Founder</div>
+            <div class="persona-desc">Focus on business ROI, solving bottlenecks & scaling</div>
+          </div>
+          <div class="persona-card" data-persona="recruiter">
+            <div class="persona-title">🎯 HR / Talent Leader</div>
+            <div class="persona-desc">Focus on role requirements, tech stack match & culture</div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 6px;">
+          <label for="custom-pitch-instruction">Custom Focus or Job Role (Optional)</label>
+          <input type="text" id="custom-pitch-instruction" placeholder="e.g. Applying for Senior Backend role, mention Kubernetes & high scale">
+        </div>
+
+        <button id="generate-pitch-btn" class="btn btn-primary" style="width: 100%; padding: 11px; font-size: 13px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          Generate Tailored Outbound Pitch
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading-container" class="spinner-container" style="display: none;">
+        <div class="spinner"></div>
+        <div style="font-size: 12px; color: var(--text-secondary);" id="loading-text">Analyzing company pain points & aligning your profile...</div>
+      </div>
+
+      <!-- Results Area -->
+      <div id="results-container" style="display: none;">
+        
+        <!-- Output 1: LinkedIn Connection Note -->
+        <div class="output-box">
+          <div class="output-header">
+            <div class="output-title">
+              <span class="badge badge-blue">LinkedIn Note</span>
+              <span>Connection Request</span>
+            </div>
+            <div class="char-counter valid" id="note-char-counter">0 / 300 chars</div>
+          </div>
+          <textarea class="output-text" id="note-output-text" rows="4"></textarea>
+          <div class="output-actions">
+            <button class="btn btn-secondary btn-sm copy-btn" data-target="note-output-text">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy Note
+            </button>
+          </div>
+        </div>
+
+        <!-- Output 2: LinkedIn Direct InMail -->
+        <div class="output-box">
+          <div class="output-header">
+            <div class="output-title">
+              <span class="badge badge-green">InMail / DM</span>
+              <span>Direct Message</span>
+            </div>
+          </div>
+          <textarea class="output-text" id="inmail-output-text" rows="6"></textarea>
+          <div class="output-actions">
+            <button class="btn btn-secondary btn-sm copy-btn" data-target="inmail-output-text">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy InMail
+            </button>
+          </div>
+        </div>
+
+        <!-- Output 3: Cold Application Email -->
+        <div class="output-box">
+          <div class="output-header">
+            <div class="output-title">
+              <span class="badge badge-amber">Cold Email</span>
+              <span>Executive Outreach Email</span>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 6px;">
+            <label style="font-size: 10px;">Subject Line</label>
+            <input type="text" id="email-subject-text" readonly style="font-weight: 600; color: #cbd5e1;">
+          </div>
+          <textarea class="output-text" id="email-body-output-text" rows="8"></textarea>
+          <div class="output-actions">
+            <button class="btn btn-secondary btn-sm copy-btn" data-target="email-body-output-text">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy Email Body
+            </button>
+            <button class="btn btn-secondary btn-sm" id="copy-full-email-btn">
+              Copy Full Email
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TAB 2: COMPANY INTELLIGENCE & GAP ANALYSIS -->
+    <section id="tab-intel" class="tab-pane">
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 10px;">
+          🏢 Company & Market Analysis
+        </div>
+        <div class="analysis-box">
+          <div class="analysis-item">
+            <div class="analysis-label">Company Overview</div>
+            <div class="analysis-value" id="intel-overview">Extract a profile and generate a pitch to view the company overview.</div>
+          </div>
+          <div class="analysis-item">
+            <div class="analysis-label">Identified Challenges & Pain Points</div>
+            <div class="analysis-value" id="intel-challenges">Potential technical, scaling, or team bottlenecks will appear here.</div>
+          </div>
+          <div class="analysis-item">
+            <div class="analysis-label">Your Solution & Value-Add</div>
+            <div class="analysis-value" id="intel-solution">How your skills uniquely bridge their gap.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MY CANDIDATE PROFILE -->
+    <section id="tab-profile" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">👤 My Professional Profile</span>
+          <span class="badge badge-green">Locally Saved</span>
+        </div>
+        <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 12px;">
+          This data is stored safely on your browser and used by the AI to craft your personalized value pitch.
+        </p>
+
+        <form id="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prof-fullName">Full Name</label>
+              <input type="text" id="prof-fullName" placeholder="e.g. John Doe">
+            </div>
+            <div class="form-group">
+              <label for="prof-yearsExp">Years Experience</label>
+              <input type="text" id="prof-yearsExp" placeholder="e.g. 5+ Years">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prof-currentRole">Current Role</label>
+              <input type="text" id="prof-currentRole" placeholder="e.g. Senior Software Engineer">
+            </div>
+            <div class="form-group">
+              <label for="prof-currentCompany">Current Organization</label>
+              <input type="text" id="prof-currentCompany" placeholder="e.g. Infosys / Startup">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-coreResponsibilities">Key Responsibilities & Scope</label>
+            <textarea id="prof-coreResponsibilities" rows="2" placeholder="e.g. Leading backend microservices, optimizing database performance, CI/CD"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-techStack">Tech Stack & Known Technologies</label>
+            <input type="text" id="prof-techStack" placeholder="e.g. Python, FastAPI, React, PostgreSQL, Docker, AWS, Kubernetes">
+          </div>
+
+          <div class="form-group">
+            <label for="prof-keyAchievements">Key Impact / Metrics</label>
+            <textarea id="prof-keyAchievements" rows="2" placeholder="e.g. Reduced API latency by 45%, scaled platform to 100k DAU"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-targetRole">Target Job Title(s)</label>
+            <input type="text" id="prof-targetRole" placeholder="e.g. Senior Full Stack Engineer / Technical Lead">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prof-linkedinUrl">LinkedIn URL</label>
+              <input type="text" id="prof-linkedinUrl" placeholder="https://linkedin.com/in/...">
+            </div>
+            <div class="form-group">
+              <label for="prof-portfolioUrl">Portfolio / GitHub</label>
+              <input type="text" id="prof-portfolioUrl" placeholder="https://github.com/...">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+            Save Profile
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: OUTREACH HISTORY -->
+    <section id="tab-history" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📜 Reachout History</span>
+          <button id="clear-history-btn" class="btn btn-secondary btn-sm">Clear</button>
+        </div>
+        <div id="history-list-container">
+          <p style="font-size: 11px; color: var(--text-muted); text-align: center; padding: 20px 0;">No outreach notes generated yet.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="services/storage.js"></script>
+  <script src="services/promptBuilder.js"></script>
+  <script src="services/gemini.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
